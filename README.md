@@ -1,4 +1,4 @@
-# con_app
+# AniCon
 
 A new Flutter project.
 
