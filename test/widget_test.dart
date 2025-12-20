@@ -5,18 +5,20 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:con_app/main.dart';
 
 void main() {
-  testWidgets('AniCon home renders key sections', (WidgetTester tester) async {
+  testWidgets('AniCon tabs render', (WidgetTester tester) async {
     await tester.pumpWidget(const AniConApp());
 
-    expect(find.text('AniCon by Condex'), findsOneWidget);
-    expect(find.text('Browse conventions'), findsOneWidget);
+    expect(find.text('AniCon · Your cute con companion'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Search'), findsOneWidget);
+
+    await tester.tap(find.text('Search'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Find your next con'), findsOneWidget);
-    expect(find.textContaining('convention'), findsWidgets);
   });
 }
